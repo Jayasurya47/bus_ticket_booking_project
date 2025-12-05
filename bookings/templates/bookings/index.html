@@ -1,0 +1,57 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bus Ticket Booking</title>
+    <link rel="stylesheet" href="{% static 'bookings/style.css' %}">
+</head>
+<body>
+
+    <header>
+        <h1>Online Bus Ticket Booking</h1>
+    </header>
+
+    <section class="banner">
+        <img src="{% static 'bookings/bus1.jpg' %}" alt="Bus Banner">
+    </section>
+
+    <section class="booking-box">
+        <h2>Book Your Ticket</h2>
+
+        <form id="bookingForm">
+            <label>From</label>
+            <input type="text" id="from" required placeholder="Enter departure city">
+
+            <label>To</label>
+            <input type="text" id="to" required placeholder="Enter destination">
+
+            <label>Date of Journey</label>
+            <input type="date" id="date" required>
+
+            <label>Number of Seats</label>
+            <input type="number" id="seats" min="1" max="10" required>
+
+            <p class="live-price">Total Price: ₹<span id="livePrice">0</span></p>
+
+            <button type="submit">Book Now</button>
+        </form>
+    </section>
+
+    <section id="ticket" class="ticket hidden">
+        <h2>Your Ticket</h2>
+
+        <img src="{% static 'bookings/QR.jpg' %}" alt="Ticket QR">
+
+        <p><strong>From:</strong> <span id="outFrom"></span></p>
+        <p><strong>To:</strong> <span id="outTo"></span></p>
+        <p><strong>Date:</strong> <span id="outDate"></span></p>
+        <p><strong>Seats:</strong> <span id="outSeats"></span></p>
+
+        <h3>Total Price: ₹<span id="outPrice"></span></h3>
+    </section>
+
+    <script src="{% static 'bookings/script.js' %}"></script>
+</body>
+</html>
